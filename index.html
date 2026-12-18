@@ -207,6 +207,13 @@ section h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.01em}
     outbox.Flush();                          <span class="c">// 전송은 락 밖에서</span>
 }</code></pre>
 
+    <h3 class="h3">클라이언트 · UI · 툴</h3>
+    <div class="cards three">
+      <div class="card"><h4>uGUI 화면 구성</h4><p>타이틀, 로비, 실시간 방 목록, 대국, 전적·기보 다시 보기, 확인 팝업을 uGUI로 만들었습니다. 버튼·패널·팝업을 만드는 코드는 UIFactory 한곳에 모아 화면마다 반복하지 않고, 방 목록은 서버 알림을 받는 즉시 갱신됩니다.</p></div>
+      <div class="card"><h4>기물 굽기 에디터 툴</h4><p>코드로 만들던 기물을 Tools 메뉴 한 번으로 메시·머티리얼·프리팹 에셋으로 굽고 기물 세트(ScriptableObject)에 연결합니다. 모델은 프리팹만 갈아 끼우면 되고, 런타임에 만든 머티리얼은 화면이 닫힐 때 정리합니다.</p></div>
+      <div class="card"><h4>명령 하나로 끝나는 테스트</h4><p>스크립트 하나가 서버 빌드, 임시 폴더에서 가짜 Spring과 게임 서버 실행, 76개 시나리오, 프로세스 정리까지 처리합니다. 규칙 엔진 테스트는 종료 코드로 성공·실패를 돌려줘 CI에 바로 붙일 수 있습니다.</p></div>
+    </div>
+
     <style>
     .ts{margin:24px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
     .ts li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
