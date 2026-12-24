@@ -93,8 +93,8 @@ section h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.01em}
       <li><time>2026</time><div><b>UnityChess</b> <span>· 개인 · 온라인 체스, 클라이언트·게임 서버·API·DB 전부</span></div></li>
       <li><time>2025 ~ 2026</time><div><b>TowerDefence</b> <span>· 개인 · 3D 타워 디펜스 완성</span></div></li>
       <li><time>2024.11부터 6개월</time><div><b>AI 활용 유니티 강의</b> <span>· 강사</span></div></li>
-      <li><time>2023.11 ~ 2024.11</time><div><b>CEREALPLANET</b> <span>· 회사 · 메타버스 앱 클라이언트·C# 전용 서버, 스토어 출시</span></div></li>
-      <li><time>2022.10 ~ 2023.01</time><div><b>DaejinMetaverse</b> <span>· 회사 · 언리얼·유니티 두 버전, TCP 서버 완성</span></div></li>
+      <li><time>2023.01 ~ 2024.11</time><div><b>CEREALPLANET</b> <span>· 회사 · 메타버스 앱 클라이언트·C# 전용 서버, 스토어 출시</span></div></li>
+      <li><time>2022.05 ~ 2023.01</time><div><b>DaejinMetaverse</b> <span>· 회사 · 언리얼·유니티 두 버전, TCP 서버 완성</span></div></li>
     </ol>
   </div>
 </section>
@@ -211,7 +211,7 @@ section h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.01em}
     <div class="cards three">
       <div class="card"><h4>uGUI 화면 구성</h4><p>타이틀, 로비, 실시간 방 목록, 대국, 전적·기보 다시 보기, 확인 팝업을 uGUI로 만들었습니다. 버튼·패널·팝업을 만드는 코드는 UIFactory 한곳에 모아 화면마다 반복하지 않고, 방 목록은 서버 알림을 받는 즉시 갱신됩니다.</p></div>
       <div class="card"><h4>기물 굽기 에디터 툴</h4><p>코드로 만들던 기물을 Tools 메뉴 한 번으로 메시·머티리얼·프리팹 에셋으로 굽고 기물 세트(ScriptableObject)에 연결합니다. 모델은 프리팹만 갈아 끼우면 되고, 런타임에 만든 머티리얼은 화면이 닫힐 때 정리합니다.</p></div>
-      <div class="card"><h4>명령 하나로 끝나는 테스트</h4><p>스크립트 하나가 서버 빌드, 임시 폴더에서 가짜 Spring과 게임 서버 실행, 76개 시나리오, 프로세스 정리까지 처리합니다. 규칙 엔진 테스트는 종료 코드로 성공·실패를 돌려줘 CI에 바로 붙일 수 있습니다.</p></div>
+      <div class="card"><h4>테스트 자동화 · CI</h4><p>스크립트 하나가 서버 빌드, 임시 폴더에서 가짜 Spring과 게임 서버 실행, 76개 시나리오, 프로세스 정리까지 처리합니다. GitHub Actions로 push할 때마다 엔진 테스트 50개와 통합 테스트 76개가 자동으로 돕니다.</p></div>
     </div>
 
     <style>
@@ -277,7 +277,7 @@ section h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.01em}
     <h2>회사 · 외주 경력</h2>
     <p class="lead">코드는 회사와 발주처 자산이라 공개하지 않고, 맡은 일과 구조, 해결한 문제만 설명합니다.</p>
     <div class="jobs">
-      <div class="job"><h3>CEREALPLANET · 메타버스 앱</h3><p class="when">회사 · 2023.11 ~ 2024.11 · Unity 2022.3, C# TCP 서버, Mirror, Firebase</p>
+      <div class="job"><h3>CEREALPLANET · 메타버스 앱</h3><p class="when">회사 · 2023.01 ~ 2024.11 · Unity 2022.3, C# TCP 서버, Mirror, Firebase</p>
         <ul>
           <li>유니티 클라이언트와 C# 전용 서버 개발 전반, 2024년 5월 구글 플레이·앱스토어 출시</li>
           <li>클라이언트와 웹 DB를 잇는 C# TCP 중계 서버를 AWS 리눅스에서 운영. 바이트 패킷 프로토콜, REST API로 로그인·DB 연동</li>
@@ -285,7 +285,7 @@ section h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.01em}
           <li>날짜별 로그, 에러 메일 알림, 매일 자정 접속 리포트 메일</li>
           <li>서버가 멈추는 문제를 팀원들과 재현해 추적. 캐릭터 이동 패킷 이상과 강제 종료한 유령 유저를 찾아 16초 하트비트 검증을 넣고, 실시간 동기화는 Mirror 기반 서버로 분리해 기존 서버는 DB 통신만 맡도록 구조 변경</li>
         </ul></div>
-      <div class="job"><h3>DaejinMetaverse</h3><p class="when">회사 · 2022.10 ~ 2023.01 · Unreal Engine(C++), Unity 2021.3, C# TCP 서버</p>
+      <div class="job"><h3>DaejinMetaverse</h3><p class="when">회사 · 2022.05 ~ 2023.01 · Unreal Engine(C++), Unity 2021.3, C# TCP 서버</p>
         <ul>
           <li>대학교에서 운영할 메타버스를 언리얼과 유니티 두 버전으로 만들고 개발 대부분을 맡음</li>
           <li>유니티 버전의 TCP 서버를 설계자 퇴사 후 이어받아 완성</li>
