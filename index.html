@@ -31,7 +31,7 @@ nav .scroll a{color:var(--ink);text-decoration:none;font-size:15px}
 nav .scroll a:hover{color:var(--acc)}
 @media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
 </style>
-<nav><div class="wrap"><b>박현상</b><div class="scroll"><a href="#about">소개</a><a href="#unitychess">UnityChess</a><a href="#towerdefence">TowerDefence</a><a href="#career">경력</a><a href="#contact">연락</a></div></div></nav>
+<nav><div class="wrap"><b>박현상</b><div class="scroll"><a href="#about">소개</a><a href="#unitychess">UnityChess</a><a href="#admin">관리 도구</a><a href="#towerdefence">TowerDefence</a><a href="#career">경력</a><a href="#contact">연락</a></div></div></nav>
 
 <style>
 .hero{padding:56px 0 0}
@@ -86,11 +86,12 @@ section h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.01em}
       <div><h3>증상보다 구조</h3><p>서버가 멈추던 문제를 팀원들과 재현해 추적하고, 한 서버가 맡던 실시간 동기화와 DB 통신을 나누는 것으로 해결했습니다.</p></div>
     </div>
     <ul class="chips" aria-label="기술 스택">
-      <li>Unity 6 · 2022 · 2021</li><li>C#</li><li>Unreal Engine (C++)</li><li>C# TCP 소켓 서버</li><li>Spring Boot · Java</li><li>PostgreSQL · JPA</li><li>JWT</li><li>Photon PUN · Voice</li><li>Mirror</li><li>Firebase</li><li>Meta XR</li><li>AWS Linux</li><li>AI 코딩 도구</li>
+      <li>Unity 6 · 2022 · 2021</li><li>C#</li><li>Unreal Engine (C++)</li><li>C# TCP 소켓 서버</li><li>Spring Boot · Java</li><li>PostgreSQL · JPA</li><li>JWT</li><li>Photon PUN · Voice</li><li>Mirror</li><li>Firebase</li><li>Meta XR</li><li>AWS Linux</li><li>WPF · MVVM</li><li>AI 코딩 도구</li>
     </ul>
     <ol class="tl">
       <li><time>2024.11 ~ 현재</time><div><b>교육용 3D 앱, 교육용 VR 시뮬레이션</b> <span>· 외주</span></div></li>
       <li><time>2026</time><div><b>UnityChess</b> <span>· 개인 · 온라인 체스, 클라이언트·게임 서버·API·DB 전부</span></div></li>
+      <li><time>2026.12</time><div><b>UnityChessAdmin</b> <span>· 개인 · UnityChess 서버 현황을 보는 WPF 관리 도구</span></div></li>
       <li><time>2025 ~ 2026</time><div><b>TowerDefence</b> <span>· 개인 · 3D 타워 디펜스 완성</span></div></li>
       <li><time>2024.11부터 6개월</time><div><b>AI 활용 유니티 강의</b> <span>· 강사</span></div></li>
       <li><time>2023.01 ~ 2024.11</time><div><b>CEREALPLANET</b> <span>· 회사 · 메타버스 앱 클라이언트·C# 전용 서버, 스토어 출시</span></div></li>
@@ -237,6 +238,40 @@ section h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.01em}
       <div><strong>76</strong><span>서버 통합 시나리오. 가짜 Spring과 테스트 클라이언트로 방·대국·시계·재접속·전적 확인</span></div>
       <div><strong>50</strong><span>규칙 엔진 항목. perft 5개 포지션, 무작위 200판 기보 재생</span></div>
       <div><strong>5</strong><span>ELO 계산 JUnit 테스트</span></div>
+    </div>
+  </div>
+</section>
+
+<style>#admin .shots img{background:none;border:1px solid var(--line)}</style>
+<section id="admin">
+  <div class="wrap">
+    <h2>UnityChessAdmin</h2>
+    <p class="lead">UnityChess를 운영하는 사람이 볼 화면이 필요해서 만든 윈도우 관리 도구입니다. 유저와 전적을 조회하고, 지금 접속한 유저와 대국방 상태를 3초마다 갱신해 보여 줍니다.</p>
+    <ul class="meta"><li><b>2026.12</b> · 1인 개발</li><li><b>역할</b> 관리 도구, 관리자 API, 게임 서버 현황 조회</li><li><b>기술</b> WPF, .NET 8, MVVM, Spring Security, JWT</li></ul>
+    <div class="links">
+      <a class="btn main" href="https://github.com/HyunDewS/UnityChessAdmin">저장소</a>
+    </div>
+    <div class="shots">
+      <figure><img src="assets/img/ad_rooms.png" alt="대국방 탭. 방 제목, 방장, 상대, 대국 중 상태와 진행 수 6이 표시된 표" width="772" height="236"><figcaption>대국방: 상대 대기, 준비 중, 대국 중 상태와 진행 수</figcaption></figure>
+      <figure><img src="assets/img/ad_users.png" alt="전체 유저 탭에서 테스트를 검색해 8명 중 5명이 표시된 표" width="772" height="236"><figcaption>전체 유저: 입력하는 즉시 걸러지는 검색과 열 정렬</figcaption></figure>
+    </div>
+    <div class="arch" role="img" aria-label="WPF 관리 도구가 HTTP와 JWT로 Spring API를 호출하고, Spring이 관리자인지 확인한 뒤 PostgreSQL과 C# 게임 서버에서 정보를 가져오는 구조">
+      <svg viewBox="0 0 1000 220">
+        <g style="color:var(--sub)">
+          <rect class="box hl" x="10" y="60" width="230" height="100" rx="8"/><text x="125" y="104" text-anchor="middle" font-size="18" font-weight="700">WPF 관리 도구</text><text x="125" y="130" text-anchor="middle" class="lb">화면 · 검색 · 자동 갱신</text>
+          <rect class="box" x="380" y="60" width="240" height="100" rx="8"/><text x="500" y="104" text-anchor="middle" font-size="18" font-weight="700">Spring API</text><text x="500" y="130" text-anchor="middle" class="lb">관리자인지 여기서만 확인</text>
+          <rect class="box" x="760" y="15" width="230" height="80" rx="8"/><text x="875" y="51" text-anchor="middle" font-size="17" font-weight="700">PostgreSQL</text><text x="875" y="75" text-anchor="middle" class="lb">유저 · 전적</text>
+          <rect class="box" x="760" y="125" width="230" height="80" rx="8"/><text x="875" y="161" text-anchor="middle" font-size="17" font-weight="700">C# 게임 서버</text><text x="875" y="185" text-anchor="middle" class="lb">접속자 · 대국방</text>
+          <path class="ln" d="M240 110 L378 110" marker-end="url(#ar)"/><text x="309" y="99" text-anchor="middle" class="lb">HTTP + JWT</text>
+          <path class="ln" d="M620 100 C690 100 690 55 758 55" marker-end="url(#ar)"/><text x="660" y="62" text-anchor="middle" class="lb">JPA</text>
+          <path class="ln" d="M620 120 C690 120 690 165 758 165" marker-end="url(#ar)"/><text x="660" y="184" text-anchor="middle" class="lb">같은 PC에서만</text>
+        </g>
+      </svg>
+    </div>
+    <div class="cards three">
+      <div class="card"><h4>화면과 로직 분리</h4><p>처음에는 화면 코드에 조회 로직을 같이 넣었다가, 검색을 추가하면서 MVVM으로 나눴습니다. 바인딩에 필요한 INotifyPropertyChanged와 ICommand는 라이브러리 없이 구현했습니다.</p></div>
+      <div class="card"><h4>관리자 확인은 서버에서</h4><p>JWT에 권한을 담고 관리자 API는 ADMIN만 통과합니다. 화면의 권한 검사는 안내용이고, 일반 유저의 요청은 컨트롤러에 닿기 전에 Spring Security가 막습니다.</p></div>
+      <div class="card"><h4>게임을 멈추지 않는 조회</h4><p>게임 서버는 락 안에서 필요한 값만 복사하고 나온 뒤 JSON을 만듭니다. 서버가 꺼지면 이전 목록을 비우고 상태를 안내하며, 다시 켜지면 자동으로 이어서 조회합니다.</p></div>
     </div>
   </div>
 </section>
